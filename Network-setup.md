@@ -1,0 +1,1 @@
+https://docs.gl-inet.com/en/2/setup/internet_setting

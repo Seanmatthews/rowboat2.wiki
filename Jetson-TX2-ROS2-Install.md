@@ -2,17 +2,11 @@ Adapted from [official ROS2 install instructions](https://index.ros.org/doc/ros2
 
 [Crystal Clemmys change notes](https://index.ros.org/doc/ros2/Release-Crystal-Clemmys/)
 
+See [Create An Overlay](https://index.ros.org/doc/ros2/Ament-Tutorial/#create-an-overlay) for adding user packages after the initial ROS2 install.
+
 ## ROS2 Core
 
 ```bash
-#
-sudo sh -c 'echo "deb [arch=amd64,arm64] http://packages.ros.org/ros2/ubuntu `lsb_release -cs` main" > /etc/apt/sources.list.d/ros2-latest.list'
-
-#
-sudo apt update && sudo apt install curl gnupg2 lsb-release
-curl http://repo.ros2.org/repos.key | sudo apt-key add -
-
-# Build tools
 sudo apt update && sudo apt install -y \
   build-essential \
   cmake \
@@ -22,9 +16,42 @@ sudo apt update && sudo apt install -y \
   python-rosdep \
   python3-vcstool \
   wget
+# install some pip packages needed for testing
+sudo -H python3 -m pip install -U \
+  argcomplete \
+  flake8 \
+  flake8-blind-except \
+  flake8-builtins \
+  flake8-class-newline \
+  flake8-comprehensions \
+  flake8-deprecated \
+  flake8-docstrings \
+  flake8-import-order \
+  flake8-quotes \
+  git+https://github.com/lark-parser/lark.git@0.7b \
+  pytest-repeat \
+  pytest-rerunfailures \
+  pytest \
+  pytest-cov \
+  pytest-runner \
+  setuptools
+# install Fast-RTPS dependencies
+sudo apt install --no-install-recommends -y \
+  libasio-dev \
+  libtinyxml2-dev
 
 #
-sudo apt update && sudo apt install curl gnupg2 lsb-release
-(only ardent in apt packages) curl http://repo.ros2.org/repos.key | sudo apt-key add -
-wget https://github.com/ros2/ros2/releases/download/release-crystal-20181214/ros2-crystal-20181214-linux-xenial-arm64.tar.bz2
+mkdir -p ~/ros2ws/src
+cd ~/ros2ws
+wget https://raw.githubusercontent.com/ros2/ros2/release-latest/ros2.repos
+vcs import src < ros2.repos
+
+#
+sudo rosdep init
+rosdep update
+rosdep install --from-paths src --ignore-src --rosdistro crystal -y --skip-keys "console_bridge fastcdr fastrtps libopensplice67 libopensplice69 python3-lark-parser rti-connext-dds-5.3.1 urdfdom_headers"
+
+#
+
 ```
+

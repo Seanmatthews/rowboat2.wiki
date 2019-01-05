@@ -4,6 +4,10 @@ Adapted from [official ROS2 install instructions](https://index.ros.org/doc/ros2
 
 See [Create An Overlay](https://index.ros.org/doc/ros2/Ament-Tutorial/#create-an-overlay) for adding user packages after the initial ROS2 install.
 
+Other links:
+https://devtalk.nvidia.com/default/topic/1019914/how-to-turn-my-tx2-fan-on-and-how-to-install-ruby-and-python-/?offset=7
+https://devtalk.nvidia.com/default/topic/1010693/jetson-tx2/fan-on-board-not-working-/
+
 ## ROS2 Core
 
 ```bash

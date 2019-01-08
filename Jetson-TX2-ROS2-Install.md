@@ -11,6 +11,14 @@ https://devtalk.nvidia.com/default/topic/1010693/jetson-tx2/fan-on-board-not-wor
 ## ROS2 Core
 
 ```bash
+# Colcon
+sudo sh -c 'echo "deb [arch=amd64,arm64] http://repo.ros2.org/ubuntu/main `lsb_release -cs` main" > /etc/apt/sources.list.d/ros2-latest.list'
+curl http://repo.ros2.org/repos.key | sudo apt-key add -
+
+sudo apt update
+sudo apt install python3-colcon-common-extensions
+
+# Build tools
 sudo apt update && sudo apt install -y \
   build-essential \
   cmake \
@@ -20,6 +28,7 @@ sudo apt update && sudo apt install -y \
   python-rosdep \
   python3-vcstool \
   wget
+
 # install some pip packages needed for testing
 sudo -H python3 -m pip install -U \
   argcomplete \

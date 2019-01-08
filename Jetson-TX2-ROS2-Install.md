@@ -11,6 +11,11 @@ https://devtalk.nvidia.com/default/topic/1010693/jetson-tx2/fan-on-board-not-wor
 ## ROS2 Core
 
 ```bash
+# Env variables
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+
 # Colcon
 sudo sh -c 'echo "deb [arch=amd64,arm64] http://repo.ros2.org/ubuntu/main `lsb_release -cs` main" > /etc/apt/sources.list.d/ros2-latest.list'
 curl http://repo.ros2.org/repos.key | sudo apt-key add -
@@ -28,6 +33,9 @@ sudo apt update && sudo apt install -y \
   python-rosdep \
   python3-vcstool \
   wget
+
+# Update pip
+pip install --upgrade pip
 
 # install some pip packages needed for testing
 sudo -H python3 -m pip install -U \
@@ -48,6 +56,7 @@ sudo -H python3 -m pip install -U \
   pytest-cov \
   pytest-runner \
   setuptools
+  
 # install Fast-RTPS dependencies
 sudo apt install --no-install-recommends -y \
   libasio-dev \
@@ -63,8 +72,6 @@ vcs import src < ros2.repos
 sudo rosdep init
 rosdep update
 rosdep install --from-paths src --ignore-src --rosdistro crystal -y --skip-keys "console_bridge fastcdr fastrtps libopensplice67 libopensplice69 python3-lark-parser rti-connext-dds-5.3.1 urdfdom_headers"
-
-#
 
 ```
 
